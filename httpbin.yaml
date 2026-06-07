@@ -1,0 +1,67 @@
+name: HTTPBin Tests
+baseUrl: https://httpbin.org
+requests:
+  - name: GET simple
+    method: GET
+    path: /get
+    tests:
+      - assert: status == 200
+      - assert: body.url == "https://httpbin.org/get"
+
+  - name: POST con JSON
+    method: POST
+    path: /post
+    headers:
+      Content-Type: application/json
+    body: '{"nombre": "Flux", "version": 1}'
+    tests:
+      - assert: status == 200
+      - assert: body.json.nombre == "Flux"
+      - assert: body.json.version == 1
+
+  - name: Status 404
+    method: GET
+    path: /status/404
+    tests:
+      - assert: status == 404
+
+  - name: Status 500
+    method: GET
+    path: /status/500
+    tests:
+      - assert: status == 500
+
+folders:
+  - name: Headers y Auth
+    requests:
+      - name: Headers personalizados
+        method: GET
+        path: /headers
+        headers:
+          X-Custom-Header: flux-test
+          Accept: application/json
+        tests:
+          - assert: status == 200
+
+      - name: Bearer Token
+        method: GET
+        path: /bearer
+        headers:
+          Authorization: Bearer mi-token-secreto
+        tests:
+          - assert: status == 200
+          - assert: body.authenticated == true
+
+  - name: Delays y Timeouts
+    requests:
+      - name: Delay 1 segundo
+        method: GET
+        path: /delay/1
+        tests:
+          - assert: status == 200
+
+      - name: Delay 2 segundos
+        method: GET
+        path: /delay/2
+        tests:
+          - assert: status == 200

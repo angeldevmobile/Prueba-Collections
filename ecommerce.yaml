@@ -1,0 +1,48 @@
+name: Ecommerce API
+baseUrl: https://jsonplaceholder.typicode.com
+requests:
+  - id: req-1
+    name: Get Post
+    method: GET
+    path: /posts/1
+    headers: {}
+    tests: []
+
+  - id: req-2
+    name: Get User
+    method: GET
+    path: /users/1
+    headers: {}
+    tests: []
+
+  - id: req-3
+    name: Create Post
+    method: POST
+    path: /posts
+    headers:
+      Content-Type: application/json
+    body: '{"title":"Flux Test","body":"Testing collection runner","userId":1}'
+    tests: []
+
+  - id: req-4
+    name: Get Comments
+    method: GET
+    path: /comments?postId=1
+    headers: {}
+    tests: []
+
+  - id: req-5
+    name: UserService.GetUser (gRPC)
+    kind: grpc
+    method: GET
+    path: ""
+    headers: {}
+    tests: []
+    grpc:
+      endpoint: localhost:50051
+      service: ecommerce.UserService
+      method: GetUser
+      payload: '{"user_id":"123"}'
+      metadata: {}
+
+folders: []
